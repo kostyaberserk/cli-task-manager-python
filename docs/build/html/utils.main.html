@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>utils.main module &#8212; PyTaskManager 1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Welcome to PyTaskManager’s documentation!" href="index.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="module-utils.main">
+<span id="utils-main-module"></span><h1>utils.main module<a class="headerlink" href="#module-utils.main" title="Link to this heading">¶</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="utils.main.TaskManager">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">utils.main.</span></span><span class="sig-name descname"><span class="pre">TaskManager</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'task_list.json'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/utils/main.html#TaskManager"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#utils.main.TaskManager" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A simple JSON-based task management system for creating, editing, and tracking tasks.</p>
+<p>This class provides a structured interface to manage a list of tasks stored in a JSON file.
+Each task has a unique ID, title, description, creation timestamp, deadline (as an ISO-formatted date),
+and a completion status. The manager supports adding, deleting, editing, marking tasks as completed/incomplete,
+and persisting all changes automatically to disk.</p>
+<p>Upon initialization, it loads existing tasks from the specified JSON file (or creates an empty list if the file
+is missing or empty). All modifications are immediately saved back to the file via <cite>save_tasks()</cite>.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="utils.main.TaskManager.filename">
+<span class="sig-name descname"><span class="pre">filename</span></span><a class="headerlink" href="#utils.main.TaskManager.filename" title="Link to this definition">¶</a></dt>
+<dd><p>Path to the JSON file used for task persistence. Defaults to ‘task_list.json’.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="utils.main.TaskManager.tasks">
+<span class="sig-name descname"><span class="pre">tasks</span></span><a class="headerlink" href="#utils.main.TaskManager.tasks" title="Link to this definition">¶</a></dt>
+<dd><p>In-memory list of task dictionaries. Each task must contain: ‘id’, ‘title’,
+‘description’, ‘created’, ‘deadline’ (ISO 8601 strings), and ‘completed’ (bool).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="simple">
+<dt>Public Methods:</dt><dd><p>add_task(parameter_list)       — Adds a new task.
+delete_task(task_id)           — Removes a task by ID.
+edit_task(task_id, params)     — Updates title, description, and deadline of a task.
+perform_task(task_id, bool)    — Marks a task as completed or not.
+load_task(task_id)             — Retrieves a task by ID (returns None if not found).
+get_next_id()                  — Returns the next available unique task ID.</p>
+</dd>
+<dt>Private Methods:</dt><dd><p>_load_json()                   — Loads tasks from the JSON file, handling missing/empty files.
+save_tasks()                   — Saves current tasks to the JSON file with pretty formatting.</p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<p>tm = TaskManager(“my_tasks.json”)
+tm.add_task([“Buy groceries”, “Milk, eggs, bread”, 2])  # due in 2 days
+tm.perform_task(1, True)  # mark task #1 as done</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="utils.main.TaskManager.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'task_list.json'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/utils/main.html#TaskManager.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#utils.main.TaskManager.__init__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="utils.main.TaskManager.add_task">
+<span class="sig-name descname"><span class="pre">add_task</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parameter_list</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/utils/main.html#TaskManager.add_task"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#utils.main.TaskManager.add_task" title="Link to this definition">¶</a></dt>
+<dd><p>Adds a new task to the task list using provided parameters and saves the updated list.</p>
+<p>This method unpacks a list containing the task’s title, description, and deadline (as an integer
+representing days from today). It automatically sets the creation timestamp to the current date
+and time, calculates the absolute deadline by adding the specified number of days, assigns a unique
+ID using <cite>get_next_id()</cite>, marks the task as incomplete, and appends it to the internal <cite>tasks</cite> list.
+Finally, it persists the updated task list by calling <cite>save_tasks()</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parameter_list</strong> (<em>list</em>) – A list with exactly three elements in the following order:
+- title (str): The title or name of the task.
+- description (str): A detailed description of the task.
+- deadline (int): Number of days from today until the task is due.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If <cite>parameter_list</cite> does not contain exactly three elements or if the deadline
+    is not an integer (implicitly, due to timedelta usage).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="utils.main.TaskManager.delete_task">
+<span class="sig-name descname"><span class="pre">delete_task</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">task_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/utils/main.html#TaskManager.delete_task"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#utils.main.TaskManager.delete_task" title="Link to this definition">¶</a></dt>
+<dd><p>Deletes a task with the specified ID from the task list and saves the updated list.</p>
+<p>This method attempts to load a task by its ID using <cite>load_task(task_id)</cite>. If no such task exists,
+it raises a <cite>ValueError</cite>. Otherwise, it removes the task from the internal <cite>self.tasks</cite> list
+and persists the change by calling <cite>save_tasks()</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>task_id</strong> (<em>int</em>) – The unique identifier of the task to be deleted.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If no task with the given <cite>task_id</cite> exists.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="utils.main.TaskManager.edit_task">
+<span class="sig-name descname"><span class="pre">edit_task</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">task_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameter_list</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/utils/main.html#TaskManager.edit_task"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#utils.main.TaskManager.edit_task" title="Link to this definition">¶</a></dt>
+<dd><p>Updates an existing task’s title, description, and deadline based on new input.</p>
+<p>The method locates a task by its ID using <cite>load_task(task_id)</cite>. If the task does not exist,
+it raises a <cite>ValueError</cite>. Otherwise, it unpacks <cite>parameter_list</cite> into <cite>title</cite>, <cite>description</cite>,
+and <cite>days</cite> (number of days from the original creation date to set as the new deadline).
+The new deadline is computed by adding <cite>days</cite> to the task’s original creation timestamp.
+The task dictionary is then updated in-place with the new values, and changes are persisted
+via <cite>save_tasks()</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>task_id</strong> (<em>int</em>) – The unique identifier of the task to edit.</p></li>
+<li><p><strong>parameter_list</strong> (<em>list</em>) – A list of exactly three elements:
+- title (str): New title for the task.
+- description (str): New description for the task.
+- days (int): Number of days from the original creation date to set as the new deadline.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ValueError</strong> – If no task with the given <cite>task_id</cite> exists.</p></li>
+<li><p><strong>ValueError</strong> – Implicitly if <cite>parameter_list</cite> does not contain exactly three elements
+    or if <cite>days</cite> is not an integer compatible with <cite>timedelta</cite>.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="simple">
+<dt>Side Effects:</dt><dd><p>Modifies the task in <cite>self.tasks</cite> and overwrites the task file on disk.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="utils.main.TaskManager.load_task">
+<span class="sig-name descname"><span class="pre">load_task</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">task_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/utils/main.html#TaskManager.load_task"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#utils.main.TaskManager.load_task" title="Link to this definition">¶</a></dt>
+<dd><p>Retrieves a task dictionary by its unique ID from the internal task list.</p>
+<p>This method iterates through <cite>self.tasks</cite> and returns the first task whose ‘id’ matches
+the provided <cite>task_id</cite>. If no such task exists, it returns <cite>None</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>task_id</strong> (<em>int</em>) – The unique identifier of the task to retrieve.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The task dictionary if found; otherwise, <cite>None</cite>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="utils.main.TaskManager.perform_task">
+<span class="sig-name descname"><span class="pre">perform_task</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">task_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">perform</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/utils/main.html#TaskManager.perform_task"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#utils.main.TaskManager.perform_task" title="Link to this definition">¶</a></dt>
+<dd><p>Marks a task as completed or incomplete based on the <cite>perform</cite> flag.</p>
+<p>The method finds a task by its ID using <cite>load_task(task_id)</cite>. If the task does not exist,
+it raises a <cite>ValueError</cite>. Otherwise, it updates the task’s ‘completed’ status to the boolean
+value of <cite>perform</cite> and saves the updated task list to disk via <cite>save_tasks()</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>task_id</strong> (<em>int</em>) – The unique identifier of the task to update.</p></li>
+<li><p><strong>perform</strong> (<em>bool</em>) – Desired completion status—<cite>True</cite> to mark as done, <cite>False</cite> to mark as undone.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If no task with the given <cite>task_id</cite> exists.</p>
+</dd>
+</dl>
+<dl class="simple">
+<dt>Side Effects:</dt><dd><p>Modifies the ‘completed’ field of the task in <cite>self.tasks</cite> and overwrites the task file.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="utils.main.TaskManager.get_next_id">
+<span class="sig-name descname"><span class="pre">get_next_id</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/utils/main.html#TaskManager.get_next_id"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#utils.main.TaskManager.get_next_id" title="Link to this definition">¶</a></dt>
+<dd><p>Generates the next unique numeric ID for a new task based on existing tasks.</p>
+<p>If the task list (<cite>self.tasks</cite>) is empty, it returns 1. Otherwise, it finds the maximum
+‘id’ value among all existing tasks and returns that value incremented by 1.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The next available task ID (always ≥ 1).</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="utils.main.TaskManager.save_tasks">
+<span class="sig-name descname"><span class="pre">save_tasks</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/utils/main.html#TaskManager.save_tasks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#utils.main.TaskManager.save_tasks" title="Link to this definition">¶</a></dt>
+<dd><p>Saves the current list of tasks to a JSON file specified by <cite>self.filename</cite>.</p>
+<p>The method writes the <cite>self.tasks</cite> list to disk in JSON format with an indentation of 2 spaces
+for human readability. The file path is determined by the instance attribute <cite>self.filename</cite>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">PyTaskManager</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">utils.main module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#utils.main.TaskManager"><code class="docutils literal notranslate"><span class="pre">TaskManager</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="index.html" title="previous chapter">Welcome to PyTaskManager’s documentation!</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2026, kostyaberserk.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.0.4</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="_sources/utils.main.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>
