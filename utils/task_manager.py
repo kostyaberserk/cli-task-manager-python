@@ -36,6 +36,7 @@ class TaskManager:
         tm.add_task(["Buy groceries", "Milk, eggs, bread", 2])  # due in 2 days
         tm.perform_task(1, True)  # mark task #1 as done
     """
+
     def __init__(self, filename: str = "task_list.json"):
         self.data = {}
         self.filename = filename
@@ -221,3 +222,6 @@ class TaskManager:
         """
         with open(self.filename, "w") as f:
             json.dump(self.tasks, f, indent=2)
+
+    def raise_task(self):
+        pass

@@ -1,2 +1,5 @@
 task_list.json
 .venv/
+example.py
+notifications/
+__pycache__/
